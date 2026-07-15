@@ -16,11 +16,11 @@ resource "random_password" "db_password" {
 
 # 2. إنشاء خادم قاعدة البيانات Azure SQL Server
 resource "azurerm_mssql_server" "sql_server" {
-  name                         = "mario-sql-server-${random_password.db_password.status != "" ? "unique" : "lab"}" # اسم فريد للخادم
+  name                         = "mario-sql-server-lab-unique" # اسم بسيط وفريد عالمياًيد للخادم
   resource_group_name          = data.azurerm_resource_group.lab.name
   location                     = data.azurerm_resource_group.lab.location
-  version                      = "12.0"
-  administrator_login          = "dbadmin"
+  version                     = "12.0"
+  administrator_login           = "dbadmin"
   administrator_login_password = random_password.db_password.result # ربطه بكلمة المرور العشوائية
 }
 
